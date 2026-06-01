@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogar Belén - Transparencia</title>
+    <style>
+        /* ==============================
+           RESET Y VARIABLES
+           ============================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --azul-belen: #0a3a82;
+            --naranja-boton: #f5a623;
+            --gris-oscuro: #4a4a4a;
+            --fondo-footer: #222222;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ==============================
+           CABECERA (NAVBAR)
+           ============================== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-nav {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--azul-belen);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-nav::before {
+            content: "LOGO";
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--azul-belen);
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--azul-belen);
+        }
+
+        /* ==============================
+           CONTENIDO: TRANSPARENCIA (DOS COLUMNAS)
+           ============================== */
+        .contenedor-transparencia {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            flex-grow: 1;
+        }
+
+        .titulo-seccion {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            color: var(--azul-belen);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .titulo-seccion::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background-color: var(--azul-belen);
+            margin-right: 12px;
+        }
+
+        .titulo-derecha {
+            color: #333;
+        }
+        .titulo-derecha::before {
+            background-color: var(--naranja-boton);
+        }
+
+        .texto-intro {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* ==============================
+           MENÚS ACORDEÓN DESPLEGABLES
+           ============================== */
+        .contenedor-acordeon {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 450px;
+            margin-left: 15px;
+        }
+
+        details {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        /* Título del acordeón (Categoría principal) */
+        summary {
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--azul-belen);
+            cursor: pointer;
+            list-style: none; /* Quita la flecha por defecto en la mayoría de navegadores */
+            position: relative;
+            background-color: #ffffff;
+            border-left: 4px solid var(--azul-belen);
+            transition: background-color 0.2s;
+        }
+
+        summary:hover {
+            background-color: #f1f4f8;
+        }
+
+        /* Flecha personalizada */
+        summary::after {
+            content: "▼";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: var(--naranja-boton);
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        /* Estilo al abrir el acordeón */
+        details[open] summary {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        /* Contenido de los años y botones */
+        .contenido-acordeon {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Dos botones por fila */
+            gap: 10px;
+            background-color: #fafafa;
+        }
+
+        .btn-ano {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            border-radius: 4px;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-ano:hover {
+            transform: scale(0.97);
+        }
+
+        .btn-azul { background-color: var(--azul-belen); }
+        .btn-azul:hover { background-color: #062354; }
+
+        .btn-naranja { background-color: var(--naranja-boton); }
+        .btn-naranja:hover { background-color: #d98f1b; }
+
+        .btn-gris { background-color: var(--gris-oscuro); }
+        .btn-gris:hover { background-color: #333333; }
+
+        /* ==============================
+           COLUMNA DERECHA: IMAGEN
+           ============================== */
+        .imagen-destacada {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background-color: #e9ecef;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border-radius: 6px;
+            border: 2px dashed #ccc;
+        }
+
+        /* ==============================
+           FOOTER
+           ============================== */
+        footer {
+            background-color: var(--fondo-footer);
+            color: white;
+            padding: 50px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: auto;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 250px;
+        }
+
+        .logo-footer {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-footer {
+            background-color: var(--naranja-boton);
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            font-weight: 600;
+            border-radius: 4px;
+            width: 220px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-footer:hover { background-color: #d98f1b; }
+
+        .footer-col h4 {
+            color: var(--naranja-boton);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contenedor-transparencia { grid-template-columns: 1fr; }
+            .contenedor-acordeon { max-width: 100%; margin-left: 0; }
+            .imagen-destacada { min-height: 250px; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            footer { flex-direction: column; padding: 30px 20px; }
+            .contenido-acordeon { grid-template-columns: 1fr; } /* Un botón por fila en móviles */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo-nav">Hogar Belén</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="donar.html">Como Ayudar</a></li>
+                <li><a href="#">Taller María y José</a></li>
+                <li><a href="#">Ley de Inclusión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: TRANSPARENCIA -->
+    <main class="contenedor-transparencia">
+        
+        <!-- Columna Izquierda: Documentos en Acordeón -->
+        <div class="columna-izq">
+            <h2 class="titulo-seccion">Transparencia Activa</h2>
+            <p class="texto-intro">Accede a nuestros documentos públicos agrupados por categoría. Haz clic en cada sección para visualizar los archivos por año.</p>
+            
+            <div class="contenedor-acordeon">
+                
+                <!-- Categoría 1: Estados Financieros -->
+                <!-- El atributo "open" hace que esta pestaña empiece abierta -->
+                <details open>
+                    <summary>Estados Financieros</summary>
+                    <div class="contenido-acordeon">
+                        <a href="#" class="btn-ano btn-azul">Año 2025</a>
+                        <a href="#" class="btn-ano btn-gris">Año 2024</a>
+                        <a href="#" class="btn-ano btn-azul">Año 2023</a>
+                        <a href="#" class="btn-ano btn-gris">Año 2022</a>
+                    </div>
+                </details>
+
+                <!-- Categoría 2: Memorias -->
+                <details>
+                    <summary>Memorias Institucionales</summary>
+                    <div class="contenido-acordeon">
+                        <a href="#" class="btn-ano btn-naranja">Memoria 2025</a>
+                        <a href="#" class="btn-ano btn-gris">Memoria 2024</a>
+                        <a href="#" class="btn-ano btn-naranja">Memoria 2023</a>
+                    </div>
+                </details>
+
+                <!-- Categoría 3: Convenio Senadis -->
+                <details>
+                    <summary>Convenio SENADIS</summary>
+                    <div class="contenido-acordeon">
+                        <a href="#" class="btn-ano btn-azul">Convenio 2026</a>
+                        <a href="#" class="btn-ano btn-gris">Convenio 2025</a>
+                        <a href="#" class="btn-ano btn-azul">Convenio 2024</a>
+                    </div>
+                </details>
+
+                <!-- Categoría 4: Servicio Protección Especializada -->
+                <details>
+                    <summary>Servicio Protección Especializada</summary>
+                    <div class="contenido-acordeon">
+                        <a href="#" class="btn-ano btn-naranja">Documento 2025</a>
+                        <a href="#" class="btn-ano btn-gris">Documento 2024</a>
+                    </div>
+                </details>
+
+                <!-- Categoría 5: Proyectos -->
+                <details>
+                    <summary>Proyectos</summary>
+                    <div class="contenido-acordeon">
+                        <!-- Aquí puedes poner documentos o links a páginas -->
+                        <a href="#" class="btn-ano btn-azul">Proyecto Taller 2025</a>
+                        <a href="#" class="btn-ano btn-gris">Proyecto Infraestructura 2024</a>
+                        <a href="#" class="btn-ano btn-azul">Historial de Proyectos</a>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Imagen / Memoria -->
+        <div class="columna-der">
+            <h2 class="titulo-seccion titulo-derecha">Información Destacada</h2>
+            <div class="imagen-destacada">
+                <span>[ Área para Imagen o Resumen Gráfico ]</span>
+                <span style="font-size: 12px; margin-top: 10px;">Tamaño recomendado: 600x400px</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-col">
+            <div class="logo-footer">HOGAR BELÉN</div>
+            <a href="transp.html" class="btn-footer">Transparencia</a>
+            <a href="#" class="btn-footer">Formulario de Denuncias</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contacto</h4>
+            <p><strong>Dirección:</strong> 10 Sur nº3350, Talca - Chile</p>
+            <p><strong>Teléfono:</strong> +56 71 2241065</p>
+            <p><strong>Correo:</strong> contacto@hogarbelen.cl</p>
+        </div>
+    </footer>
+
+</body>
+</html>

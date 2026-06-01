@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio - Hogar Belén</title>
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa; /* Un gris muy claro de fondo para contrastar */
+            padding: 50px 20px;
+        }
+
+        /* Contenedor principal */
+        .seccion-directorio {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            color: #113285; /* Azul del logo */
+            font-size: 28px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Cuadrícula (Grid) de 3 columnas */
+        .grid-jerarquico {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* Estilo de cada recuadro (Tarjeta) */
+        .tarjeta-directorio {
+            background-color: #113285; /* Azul principal del logo */
+            border-radius: 8px;
+            padding: 25px 15px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+            border-bottom: 5px solid #f2c032; /* Acento amarillo/dorado de la estrella */
+        }
+
+        .tarjeta-directorio:hover {
+            transform: translateY(-5px); /* Pequeño efecto al pasar el mouse */
+        }
+
+        /* Tipografía del Cargo (Parte superior) */
+        .cargo {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f2c032; /* Letras doradas como la estrella */
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Línea separadora dibujada en tu boceto */
+        .separador {
+            width: 60%;
+            height: 2px;
+            background-color: #ffffff;
+            margin: 15px auto;
+            opacity: 0.5; /* Ligeramente transparente para que no compita con el texto */
+        }
+
+        /* Tipografía del Nombre (Parte inferior) */
+        .nombre {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Ajustes para la jerarquía visual (escala de colores) */
+        /* Hacemos la primera tarjeta (ej. Director) ligeramente distinta si lo deseas */
+        .tarjeta-principal {
+            background-color: #0c2460; /* Un azul un tono más oscuro */
+        }
+
+        /* Responsividad: En celulares se verá 1 columna, en tablets 2 */
+        @media (max-width: 768px) {
+            .grid-jerarquico {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-jerarquico {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="seccion-directorio">
+        <h2 class="titulo-seccion">Directorio Hogar Belén</h2>
+        
+        <div class="grid-jerarquico">
+            
+            <div class="tarjeta-directorio tarjeta-principal">
+                <div class="cargo">Presidente</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+            <div class="tarjeta-directorio">
+                <div class="cargo">Secretaría</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+            <div class="tarjeta-directorio">
+                <div class="cargo">Tesorería</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+            <div class="tarjeta-directorio">
+                <div class="cargo">Director de Área</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+            <div class="tarjeta-directorio">
+                <div class="cargo">Vocal</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+            <div class="tarjeta-directorio">
+                <div class="cargo">Vocal</div>
+                <div class="separador"></div>
+                <div class="nombre">Nombre Apellido</div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
